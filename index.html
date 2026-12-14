@@ -68,7 +68,7 @@ h1 {
     display: none !important;
 }
 
-/* MUSIC BUTTON */
+/* MUSIC */
 
 #musicBtn {
     position: fixed;
@@ -91,18 +91,16 @@ h1 {
 
 .button-area {
     width: 100%;
-    height: 150px;
+    height: 130px;
     position: relative;
     margin-top: 20px;
-    overflow: hidden;
     border-radius: 20px;
     background: linear-gradient(135deg, #fff5f8, #ffe8ef);
     border: 1px solid #ffe0e9;
-    touch-action: pan-y;
+    overflow: hidden;
 }
 
 .choice-btn {
-    position: absolute;
     border: none;
     border-radius: 50px;
     padding: 14px 22px;
@@ -117,6 +115,7 @@ h1 {
 }
 
 #yesBtn {
+    position: absolute;
     background: linear-gradient(135deg, #ff4f91, #e62972);
     color: white;
     left: 50%;
@@ -128,15 +127,20 @@ h1 {
     box-shadow: 0 6px 18px rgba(230,73,128,.35);
 }
 
+/* NO BUTTON CAN MOVE ACROSS THE SCREEN */
+
 #noBtn {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: none;
     background: white;
     color: #d94b7b;
     border: 1px solid #f5bfd0;
-    left: 60%;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 6;
-    box-shadow: 0 5px 14px rgba(180,70,110,.15);
+    z-index: 100;
+    box-shadow: 0 5px 14px rgba(180,70,110,.2);
+    transition: left .2s ease, top .2s ease;
+    max-width: calc(100vw - 24px);
 }
 
 /* SUCCESS */
@@ -184,7 +188,7 @@ h1 {
     }
 
     .button-area {
-        height: 150px;
+        height: 130px;
     }
 
     .choice-btn {
@@ -233,12 +237,14 @@ So, what do you say? 😊</div>
             Yes! ❤️
         </button>
 
-        <button class="choice-btn" id="noBtn" type="button">
-            No
-        </button>
-
     </div>
 </div>
+
+<!-- NO BUTTON IS OUTSIDE THE CARD -->
+
+<button class="choice-btn" id="noBtn" type="button">
+    No
+</button>
 
 <!-- SUCCESS CARD -->
 
@@ -287,16 +293,40 @@ const messages = [
     "Pretty please? 🥹",
     "One more try? 💗",
     "Just say YES! 💕",
-    "Please? 🥰"
+    "Please? 🥰",
+    "Don't break my heart! 😭",
+    "Last chance! ❤️"
 ];
 
-/* MOVE NO BUTTON AND GROW YES */
+/* PLACE NO BUTTON BESIDE YES INITIALLY */
+
+function positionNoInitially() {
+    const yesRect = yesBtn.getBoundingClientRect();
+
+    const x = Math.min(
+        window.innerWidth - noBtn.offsetWidth - 12,
+        yesRect.right + 12
+    );
+
+    const y = Math.max(
+        65,
+        Math.min(
+            window.innerHeight - noBtn.offsetHeight - 12,
+            yesRect.top + (yesRect.height - noBtn.offsetHeight) / 2
+        )
+    );
+
+    noBtn.style.left = Math.max(12, x) + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* MOVE NO ANYWHERE ON THE SCREEN */
 
 function moveNoButton() {
 
     noClicks++;
 
-    // Grow YES while keeping it centered
+    // YES grows from the center
     yesScale = Math.min(yesScale + 0.08, 1.65);
 
     yesBtn.style.transform =
@@ -305,50 +335,63 @@ function moveNoButton() {
     yesBtn.style.boxShadow =
         "0 6px 22px rgba(230,73,128,.5)";
 
-    // Change NO text
+    // Change NO message
     noBtn.textContent =
         messages[Math.min(noClicks - 1, messages.length - 1)];
 
-    // Measure available space
-    const areaWidth = buttonArea.clientWidth;
-    const areaHeight = buttonArea.clientHeight;
+    const padding = 12;
+    const topPadding = 65;
 
-    const noWidth = noBtn.offsetWidth;
-    const noHeight = noBtn.offsetHeight;
+    const maxX = Math.max(
+        padding,
+        window.innerWidth - noBtn.offsetWidth - padding
+    );
 
-    const areaRect = buttonArea.getBoundingClientRect();
+    const maxY = Math.max(
+        topPadding,
+        window.innerHeight - noBtn.offsetHeight - padding
+    );
+
     const yesRect = yesBtn.getBoundingClientRect();
+    const musicRect = musicBtn.getBoundingClientRect();
 
-    const padding = 6;
-
-    const maxX = Math.max(padding, areaWidth - noWidth - padding);
-    const maxY = Math.max(noHeight / 2 + padding,
-                          areaHeight - noHeight / 2 - padding);
-
-    let foundPosition = false;
     let newX = padding;
-    let newY = areaHeight / 2;
+    let newY = topPadding;
+    let foundPosition = false;
 
-    // Find a position away from YES
-    for (let i = 0; i < 50; i++) {
+    // Find a random screen position
+    for (let i = 0; i < 80; i++) {
 
         const x = padding +
             Math.random() * Math.max(0, maxX - padding);
 
-        const y = noHeight / 2 + padding +
-            Math.random() * Math.max(0, maxY - noHeight / 2 - padding);
+        const y = topPadding +
+            Math.random() * Math.max(0, maxY - topPadding);
 
-        const left = areaRect.left + x;
-        const top = areaRect.top + y;
+        const candidate = {
+            left: x,
+            right: x + noBtn.offsetWidth,
+            top: y,
+            bottom: y + noBtn.offsetHeight
+        };
 
+        // Avoid YES button
         const overlapsYes = !(
-            left + noWidth < yesRect.left - 10 ||
-            left > yesRect.right + 10 ||
-            top + noHeight / 2 < yesRect.top - 10 ||
-            top - noHeight / 2 > yesRect.bottom + 10
+            candidate.right < yesRect.left - 12 ||
+            candidate.left > yesRect.right + 12 ||
+            candidate.bottom < yesRect.top - 12 ||
+            candidate.top > yesRect.bottom + 12
         );
 
-        if (!overlapsYes) {
+        // Avoid music button
+        const overlapsMusic = !(
+            candidate.right < musicRect.left - 8 ||
+            candidate.left > musicRect.right + 8 ||
+            candidate.bottom < musicRect.top - 8 ||
+            candidate.top > musicRect.bottom + 8
+        );
+
+        if (!overlapsYes && !overlapsMusic) {
             newX = x;
             newY = y;
             foundPosition = true;
@@ -356,34 +399,46 @@ function moveNoButton() {
         }
     }
 
-    // Safe fallback
+    // Fallback position
     if (!foundPosition) {
-        newX = Math.max(padding, areaWidth - noWidth - padding);
-        newY = areaHeight - noHeight / 2 - padding;
+        newX = padding;
+        newY = Math.max(topPadding, maxY - noBtn.offsetHeight);
     }
 
     noBtn.style.left = newX + "px";
     noBtn.style.top = newY + "px";
-    noBtn.style.transform = "translateY(-50%)";
 }
 
-/* NO BUTTON CLICK */
+/* INITIAL POSITION */
+
+window.addEventListener("load", function() {
+    positionNoInitially();
+});
+
+window.addEventListener("resize", function() {
+    positionNoInitially();
+});
+
+/* NO CLICK */
 
 noBtn.addEventListener("click", function(event) {
     event.preventDefault();
     moveNoButton();
 });
 
-/* YES BUTTON CLICK */
+/* YES CLICK */
 
 yesBtn.addEventListener("click", function() {
 
     mainCard.classList.add("hidden");
+    noBtn.classList.add("hidden");
+
     successCard.classList.remove("hidden");
 
     window.scrollTo(0, 0);
 
     backgroundMusic.pause();
+    musicBtn.textContent = "🎵 Play Music";
 
     for (let i = 0; i < 70; i++) {
         setTimeout(createHeart, i * 100);
@@ -413,7 +468,7 @@ function createHeart() {
 
 setInterval(createHeart, 2000);
 
-/* MUSIC TOGGLE */
+/* MUSIC */
 
 musicBtn.addEventListener("click", async function() {
 
@@ -437,24 +492,6 @@ musicBtn.addEventListener("click", async function() {
         backgroundMusic.pause();
         musicBtn.textContent = "🎵 Play Music";
 
-    }
-});
-
-/* KEEP NO BUTTON INSIDE AFTER ROTATION */
-
-window.addEventListener("resize", function() {
-
-    if (noBtn.style.left) {
-
-        const maxX = Math.max(
-            6,
-            buttonArea.clientWidth - noBtn.offsetWidth - 6
-        );
-
-        const currentX = parseFloat(noBtn.style.left);
-
-        noBtn.style.left =
-            Math.min(Math.max(6, currentX), maxX) + "px";
     }
 });
 
