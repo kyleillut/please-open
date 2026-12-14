@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc2d1">
+
+<title>Something Special ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffc2d1, #ffb6c1, #ffe6eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 75px 15px 25px;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    padding: 28px 20px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(200,50,100,0.2);
+    position: relative;
+    z-index: 2;
+    animation: fadeIn .6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #e64980;
+    font-size: clamp(23px, 6vw, 28px);
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-line;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* MUSIC */
+
+#musicBtn {
+    position: fixed;
+    top: max(15px, env(safe-area-inset-top));
+    right: 15px;
+    z-index: 50;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 18px;
+    background: white;
+    color: #e64980;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    cursor: pointer;
+    -webkit-appearance: none;
+}
+
+/* BUTTON AREA */
+
+.button-area {
+    width: 100%;
+    height: 160px;
+    position: relative;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 15px;
+    touch-action: pan-y;
+}
+
+.choice-btn {
+    position: absolute;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#yesBtn {
+    background: #e64980;
+    color: white;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    transition: transform .2s ease;
+    box-shadow: 0 4px 12px rgba(230,73,128,.2);
+}
+
+#noBtn {
+    background: #e5e5e5;
+    color: #555;
+    left: 58%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+}
+
+/* SUCCESS */
+
+#successCard h1 {
+    color: #e64980;
+}
+
+#successCard h2 {
+    color: #e64980;
+}
+
+/* HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 20;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    .card {
+        padding: 25px 16px;
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .choice-btn {
+        font-size: 14px;
+        padding: 13px 16px;
+    }
+
+    .button-area {
+        height: 170px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .heart {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC BUTTON -->
+<button id="musicBtn" type="button">
+    🎵 Play Music
+</button>
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop preload="none">
+    <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN CARD -->
+<div class="card" id="mainCard">
+
+    <h1>Will You Be My Girlfriend? ❤️</h1>
+
+    <div class="message">I'm sorry it took me this long to finally ask you. I know I could've done this sooner, but I guess I was just waiting for the right time and gathering the courage to finally make a move.
+
+I don't want you to think that I'm only doing this for the sake of it because I genuinely like you, and I want to get to know you even more.
+
+I may have taken a while, but I hope it's not too late to show you how serious I am about you.
+
+I don't promise to be perfect, but I promise to make an effort, be honest with you, and treat you the way you deserve.
+
+I hope you'll give me the chance to prove my intentions through my actions, not just through my words. ❤️
+
+So, what do you say? 😊</div>
+
+    <div class="button-area" id="buttonArea">
+
+        <button class="choice-btn" id="yesBtn" type="button">
+            Yes! ❤️
+        </button>
+
+        <button class="choice-btn" id="noBtn" type="button">
+            No
+        </button>
+
+    </div>
+</div>
+
+<!-- SUCCESS CARD -->
+<div class="card hidden" id="successCard">
+
+    <h1>I'm So Happy You Said Yes! ❤️</h1>
+
+    <p class="message">You have no idea how happy you just made me.
+
+Thank you for giving me this chance. I promise to make an effort every day, appreciate you, and remind you how special you are to me.
+
+This is just the beginning of something beautiful, and I can't wait to create more memories with you.
+
+I may not be perfect, but I'll always do my best to make you happy.
+
+I love you! ❤️🌹</p>
+
+    <h2>Here's to us! 🥂💕</h2>
+
+</div>
+
+<script>
+
+/* GET ELEMENTS */
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const buttonArea = document.getElementById("buttonArea");
+
+const mainCard = document.getElementById("mainCard");
+const successCard = document.getElementById("successCard");
+
+const musicBtn = document.getElementById("musicBtn");
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+let yesScale = 1;
+let noClicks = 0;
+
+/* MESSAGES */
+
+const messages = [
+    "Are you sure? 🥺",
+    "Think about it! 😅",
+    "Really? 🥲",
+    "Give me a chance! ❤️",
+    "Don't break my heart! 😂",
+    "One more try? 🥹",
+    "Please? 💗",
+    "Just say YES! 💕",
+    "You know you want to! 🥰",
+    "Stop saying no! 😭",
+    "Pretty please? 🥹",
+    "Say YES already! ❤️"
+];
+
+/* RANDOM POSITION */
+
+function moveNoButton() {
+
+    noClicks++;
+
+    // Make YES bigger
+    yesScale = Math.min(yesScale + 0.15, 2.7);
+
+    yesBtn.style.transform =
+        `translateY(-50%) scale(${yesScale})`;
+
+    yesBtn.style.boxShadow =
+        "0 5px 25px rgba(230,73,128,.5)";
+
+    // Change NO message
+    noBtn.textContent =
+        messages[Math.min(noClicks - 1, messages.length - 1)];
+
+    // Measure available space
+    const areaWidth = buttonArea.clientWidth;
+    const areaHeight = buttonArea.clientHeight;
+
+    const noWidth = noBtn.offsetWidth;
+    const noHeight = noBtn.offsetHeight;
+
+    const yesRect = yesBtn.getBoundingClientRect();
+    const areaRect = buttonArea.getBoundingClientRect();
+
+    // Find a safe random position
+    let newX = 0;
+    let newY = 0;
+
+    const padding = 5;
+    let foundPosition = false;
+
+    for (let i = 0; i < 30; i++) {
+
+        const maxX = Math.max(
+            padding,
+            areaWidth - noWidth - padding
+        );
+
+        const maxY = Math.max(
+            noHeight / 2,
+            areaHeight - noHeight / 2
+        );
+
+        const candidateX =
+            padding + Math.random() * (maxX - padding);
+
+        const candidateY =
+            noHeight / 2 +
+            Math.random() * (maxY - noHeight / 2);
+
+        const candidateLeft = areaRect.left + candidateX;
+        const candidateTop = areaRect.top + candidateY;
+
+        const candidateRight = candidateLeft + noWidth;
+        const candidateBottom = candidateTop + noHeight;
+
+        // Avoid overlapping YES button
+        const overlapsYes = !(
+            candidateRight < yesRect.left - 8 ||
+            candidateLeft > yesRect.right + 8 ||
+            candidateBottom < yesRect.top - 8 ||
+            candidateTop > yesRect.bottom + 8
+        );
+
+        if (!overlapsYes) {
+            newX = candidateX;
+            newY = candidateY;
+            foundPosition = true;
+            break;
+        }
+    }
+
+    // If no free space exists, use a safe fallback
+    if (!foundPosition) {
+        newX = Math.max(
+            padding,
+            areaWidth - noWidth - padding
+        );
+        newY = areaHeight - noHeight / 2 - padding;
+    }
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+    noBtn.style.transform = "translateY(-50%)";
+}
+
+/* NO BUTTON
+   A normal click event avoids pointer-event conflicts
+   in Messenger's iOS browser.
+*/
+
+noBtn.addEventListener("click", function(event) {
+
+    event.preventDefault();
+    moveNoButton();
+
+});
+
+/* YES BUTTON */
+
+yesBtn.addEventListener("click", function() {
+
+    mainCard.classList.add("hidden");
+    successCard.classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    // Stop music if playing
+    backgroundMusic.pause();
+
+    // Celebration
+    for (let i = 0; i < 70; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+
+});
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const types = ["❤️", "💕", "💗", "💖", "🌹"];
+
+    heart.textContent =
+        types[Math.floor(Math.random() * types.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (18 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+/* BACKGROUND HEARTS */
+
+setInterval(createHeart, 2000);
+
+/* MUSIC TOGGLE */
+
+musicBtn.addEventListener("click", async function() {
+
+    if (backgroundMusic.paused) {
+
+        try {
+
+            await backgroundMusic.play();
+
+            musicBtn.textContent = "🔇 Turn Off Music";
+
+        } catch (error) {
+
+            musicBtn.textContent = "⚠️ Music unavailable";
+
+            alert(
+                "Please make sure romantic-music.mp3 is uploaded beside this HTML file."
+            );
+        }
+
+    } else {
+
+        backgroundMusic.pause();
+
+        musicBtn.textContent = "🎵 Play Music";
+
+    }
+
+});
+
+/* KEEP BUTTONS INSIDE AREA AFTER ROTATION */
+
+window.addEventListener("resize", function() {
+
+    const maxX = Math.max(
+        5,
+        buttonArea.clientWidth - noBtn.offsetWidth - 5
+    );
+
+    const currentX = parseFloat(noBtn.style.left);
+
+    if (!isNaN(currentX)) {
+        noBtn.style.left =
+            Math.min(Math.max(5, currentX), maxX) + "px";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
